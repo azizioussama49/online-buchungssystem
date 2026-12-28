@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2326);--ink:light-dark(#0b3a40,#e6f4f5);--mute:light-dark(#4b6a6e,#a5c2c5);--teal:#0f6e78;--gold:#f0b429;--acct:light-dark(#0f6e78,#f0b429);--card:light-dark(#f4fbfb,#123539);--line:light-dark(#cde6e8,#23474b);--ok:light-dark(#1f7a4d,#6fd3a0);--no:light-dark(#a23a2c,#f19a8b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+header{background:var(--teal);color:#ffffff;padding:16px max(5vw,16px)}
+header h1{font-family:Amiri,serif;margin:0;font-size:30px}
+main{padding:20px max(5vw,16px);max-width:1100px;margin:auto}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px}
+.stats b{font-size:26px;display:block;line-height:1.2}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:12px}
+button{padding:8px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+button.no{color:var(--no);border-color:var(--no);background:transparent;font-weight:700}
+button:disabled{opacity:.6}
+input,textarea{padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{font:inherit;font-size:16px;border-radius:12px;min-height:60px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:18px;margin:22px 0 8px;color:var(--mute)}
+.req{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.req h3{margin:0;font-size:18px}
+.req dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:6px 0;font-size:15px}
+.req dt{color:var(--mute)}.req dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-direction:column;gap:8px}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;background:#25d366;color:#08311a;text-decoration:none;font-weight:700}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-inline-start:6px}
+.st-wait{background:#f3e7c4;color:#5a4610}.st-ok{background:#cdebd9;color:#14532f}.st-no{background:#f6d6d0;color:#6e2216}
+.msg{color:var(--mute)}
+@media(max-width:640px){.req{grid-template-columns:minmax(0,1fr)}.acts{flex-direction:row;flex-wrap:wrap}}
+
+button,.btn,.top nav a,.wa{transition:box-shadow .15s,transform .1s}
+button:hover,.btn:hover,.top nav a:hover,.wa:hover{outline:2px solid var(--gold);outline-offset:3px}
+button:focus,.btn:focus,.top nav a:focus,.wa:focus,button:active,.btn:active,.top nav a:active,.wa:active{outline:3px solid var(--gold);outline-offset:3px}
+button:active,.btn:active,.wa:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button,.btn,.top nav a,.wa{transition:none}button:active,.btn:active,.wa:active{transform:none}}
+</style>
+</head>
+<body>
+<header><h1 id="title">لوحة المواعيد</h1><div>هذا الرابط خاص بك، لا تشاركه مع أحد.</div></header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="bar" id="tabs"></div>
+  <div class="bar"><input id="q" type="search" placeholder="ابحث بالاسم أو الهاتف أو الرمز" style="max-width:360px"><button type="button" id="reload">تحديث</button><span class="msg" id="info"></span></div>
+  <div id="list"><p class="msg">جار التحميل…</p></div>
+</main>
+<script>
+{
+const CFG = <?!= cfgJson ?>;
+const KEY = <?!= JSON.stringify(key) ?>;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const fmt = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return s || ''; const d = new Date(s + 'T12:00:00Z'); const [y, m, dd] = s.split('-').map(Number); return DAYS[d.getUTCDay()] + ' ' + dd + '/' + m + '/' + y; };
+const ST = {'في الانتظار':'st-wait','مقبول':'st-ok','مرفوض':'st-no'};
+const CODE = {'في الانتظار':'pending','مقبول':'accepted','مرفوض':'refused'};
+const TABS = [['upcoming','القادمة'],['في الانتظار','في الانتظار'],['مقبول','مقبولة'],['مرفوض','مرفوضة'],['all','الكل']];
+let rows = [], tab = 'في الانتظار';
+$('title').textContent = 'لوحة المواعيد · ' + CFG.name;
+const intl = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (/^0[5-7]\d{8}$/.test(d)) d = '212' + d.slice(1); return /^\d{9,15}$/.test(d) ? d : ''; };
+const waText = r => r.status === 'مقبول'
+  ? `السلام عليكم ${r.name}، تم قبول موعدك في ${CFG.name} يوم ${fmt(r.date)} (${r.period}). عند وصولك خذ تذكرة وانتظر دورك.${r.reply ? ' ' + r.reply : ''}`
+  : r.status === 'مرفوض' ? `السلام عليكم ${r.name}، نعتذر، لا يمكننا استقبالك يوم ${fmt(r.date)} (${r.period}).${r.reply ? ' ' + r.reply : ''}` : `السلام عليكم ${r.name}، بخصوص طلب موعدك في ${CFG.name} (${r.id})`;
+function load() {
+  $('info').textContent = 'جار التحميل…';
+  google.script.run.withSuccessHandler(r => { rows = r || []; $('info').textContent = ''; draw(); })
+    .withFailureHandler(() => { $('info').textContent = 'تعذر التحميل. اضغط «تحديث».'; }).adminList(KEY);
+}
+function draw() {
+  const c = {}; rows.forEach(r => c[r.status] = (c[r.status] || 0) + 1);
+  $('stats').innerHTML = ['في الانتظار','مقبول','مرفوض'].map(k => `<div><b>${c[k] || 0}</b>${k}</div>`).join('');
+  $('tabs').innerHTML = TABS.map(t => `<button type="button" data-t="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
+  const q = $('q').value.trim(), today = CFG.today;
+  const keep = {}; document.querySelectorAll('textarea[data-id]').forEach(x => keep[x.dataset.id] = x.value);
+  const list = rows.filter(r => (tab === 'all' || (tab === 'upcoming' ? r.date >= today && r.status !== 'مرفوض' : r.status === tab)) && (!q || [r.name, r.phone, r.id].join(' ').includes(q)))
+    .sort((a, b) => (a.date + a.period).localeCompare(b.date + b.period));
+  if (!list.length) { $('list').innerHTML = '<p class="msg">لا توجد طلبات هنا. عندما يحجز أحد، يصلك بريد ويظهر الطلب في هذه اللائحة.</p>'; return; }
+  let last = '', html = '';
+  for (const r of list) {
+    if (r.date !== last) { last = r.date; const n = list.filter(x => x.date === r.date).length; html += `<h2>${esc(fmt(r.date))} · ${n} ${n === 1 ? 'طلب' : 'طلبات'}</h2>`; }
+    const p = intl(r.phone);
+    html += `<div class="req" data-id="${esc(r.id)}"><div><h3>${esc(r.name)}<span class="pill ${ST[r.status] || 'st-wait'}">${esc(r.status)}</span></h3>
+      <dl><dt>الفترة</dt><dd>${esc(r.period)}</dd><dt>الهاتف</dt><dd dir="ltr" style="text-align:right">${esc(r.phone)}</dd><dt>المدينة</dt><dd>${esc(r.city) || '—'}</dd><dt>الجلسة لـ</dt><dd>${esc(r.who)}</dd>${r.note ? `<dt>ملاحظة</dt><dd>${esc(r.note)}</dd>` : ''}<dt>الرمز</dt><dd>${esc(r.id)} · ${esc(r.created)}</dd></dl>
+      <label style="font-size:14px">ردك على الزبون (يظهر له في «تتبع طلبي»)<textarea data-id="${esc(r.id)}" maxlength="300">${esc(r.reply)}</textarea></label></div>
+      <div class="acts">${r.status !== 'مقبول' ? '<button type="button" class="ok" data-s="accepted">قبول</button>' : ''}${r.status !== 'مرفوض' ? '<button type="button" class="no" data-s="refused">رفض</button>' : ''}${r.status !== 'في الانتظار' ? '<button type="button" data-s="pending">إرجاع للانتظار</button>' : ''}${p ? `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${p}?text=${encodeURIComponent(waText(r))}">راسله على واتساب</a>` : ''}</div></div>`;
+  }
+  $('list').innerHTML = html;
+  for (const k in keep) { const x = document.querySelector(`textarea[data-id="${CSS.escape(k)}"]`); if (x) x.value = keep[k]; }
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; draw(); } });
+$('q').addEventListener('input', draw);
+$('reload').onclick = load;
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  const card = b.closest('.req'), id = card.dataset.id, reply = card.querySelector('textarea').value.trim(), s = b.dataset.s;
+  card.querySelectorAll('button').forEach(x => x.disabled = true);
+  google.script.run.withSuccessHandler(() => {
+    const r = rows.find(x => x.id === id); r.status = {accepted:'مقبول',refused:'مرفوض',pending:'في الانتظار'}[s]; r.reply = reply; draw();
+    $('info').textContent = s === 'pending' ? 'رجع الطلب للانتظار.' : 'تم الحفظ. يمكنك مراسلة الزبون على واتساب ليعرف الرد.';
+  }).withFailureHandler(() => { card.querySelectorAll('button').forEach(x => x.disabled = false); $('info').textContent = 'لم يتم الحفظ. حاول مرة أخرى.'; })
+    .adminDecide(KEY, id, s, reply);
+});
+load();
+setInterval(() => { if (!document.hidden && !document.querySelector('textarea:focus')) load(); }, 120000);
+}
+</script>
+</body>
+</html>
