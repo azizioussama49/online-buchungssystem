@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2326);--soft:light-dark(#e6f6f7,#0f2e31);--ink:light-dark(#0b3a40,#e6f4f5);--mute:light-dark(#4b6a6e,#a5c2c5);--teal:#0f6e78;--gold:#f0b429;--acct:light-dark(#0f6e78,#f0b429);--card:light-dark(#f4fbfb,#123539);--line:light-dark(#cde6e8,#23474b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2{font-family:Amiri,serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4vw,40px)}h3{margin:.2em 0;font-size:19px}
+p{margin:.3em 0 .8em;max-width:66ch}
+header.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#ffffff}
+header.top .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;max-width:1240px}
+header.top{padding-inline:max(5vw,16px)}
+.brand{font-family:"Aref Ruqaa",serif;font-size:30px;color:#ffffff;text-decoration:none}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.top nav a{color:#e3f4f5;text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px}
+.top nav a.cta{background:var(--gold);color:#1b1a14;font-weight:700}
+.hero{background:var(--teal);color:#ffffff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{color:#d8f0f2}.hero .ayah{font-family:Amiri,serif;font-size:24px;color:var(--gold)}
+.hero svg{width:100%;height:auto;max-height:500px}
+.btn,button{font:inherit;font-size:16px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid transparent;background:var(--gold);color:#1b1a14;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.line{background:transparent;color:#ffffff;border-color:#6fb3ba}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.price{font-weight:700;color:var(--acct);margin-top:6px}
+.card .k{font-family:Amiri,serif;font-size:23px;color:var(--acct)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.steps div{background:var(--card);border-radius:16px;padding:16px;border-top:4px solid var(--gold)}
+.soft{background:var(--soft)}
+.hours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.hours div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:14px}
+.hours div b{display:block;font-size:15px}
+.hours .off{background:transparent;border-style:dashed;color:var(--mute)}
+.periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.pick label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--card);font-weight:400;min-height:46px;cursor:pointer}
+.pick label{flex-direction:column;align-items:flex-start;gap:0}
+.pick label:has(input:checked),.chips label:has(input:checked){border-color:var(--acct);box-shadow:0 0 0 2px var(--acct) inset}
+.pick input,.chips input{width:auto;min-height:0;margin:0}
+.pick small{color:var(--mute);font-size:13px}
+.lbl{font-size:15px;font-weight:500;margin-bottom:6px}
+.msg{font-size:15px;color:var(--mute)}
+.notice{margin:6px 0 18px;padding:10px 14px;border-inline-start:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:8px;font-size:15px}
+.done{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:20px;margin-top:8px}
+.done .code{font-size:34px;font-weight:700;letter-spacing:2px;color:var(--acct);direction:ltr;display:inline-block}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.st-wait{background:#f3e7c4;color:#5a4610}.st-ok{background:#cdebd9;color:#14532f}.st-no{background:#f6d6d0;color:#6e2216}
+.track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+footer{background:var(--teal);color:#d8f0f2;font-size:15px}
+footer .in{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer a{color:#ffffff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:300px}form{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:minmax(0,1fr)}.hours{grid-template-columns:repeat(4,minmax(0,1fr))}.periods{grid-template-columns:minmax(0,1fr)}}
+
+button,.btn,.top nav a,.wa{transition:box-shadow .15s,transform .1s}
+button:hover,.btn:hover,.top nav a:hover,.wa:hover{outline:2px solid var(--gold);outline-offset:3px}
+button:focus,.btn:focus,.top nav a:focus,.wa:focus,button:active,.btn:active,.top nav a:active,.wa:active{outline:3px solid var(--gold);outline-offset:3px}
+button:active,.btn:active,.wa:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button,.btn,.top nav a,.wa{transition:none}button:active,.btn:active,.wa:active{transform:none}}
+.langs{position:relative}#langBtn{min-height:42px;padding:6px 12px;font-size:15px;font-weight:500;background:transparent;color:#ffffff;border:1px solid #6fb3ba;gap:6px}
+.langMenu{position:absolute;top:calc(100% + 6px);right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:170px;box-shadow:0 12px 30px #0003;z-index:10;display:grid;gap:2px}
+.langMenu button{background:transparent;color:var(--ink);font-weight:500;justify-content:flex-start;min-height:44px;border-radius:10px;width:100%;text-align:start;gap:10px;padding:8px 14px}
+.langMenu button:focus,.langMenu button:active{box-shadow:none;outline:none;transform:none}
+.langMenu button[aria-current=true]{font-weight:700;color:var(--ink)}
+.langMenu button[aria-current=true]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-start:auto}
+.langMenu button:hover,.langMenu button:focus-visible{background:transparent;color:var(--ink);outline:2px solid var(--gold);outline-offset:-2px}
+.done .code{direction:ltr}
+.about{display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px;align-items:center}
+.mono{color:var(--teal);background:var(--soft);border-radius:24px;padding:16px}
+.mono svg{width:100%;height:auto;display:block}
+.rname{font-family:Amiri,serif;font-size:clamp(26px,3.5vw,34px);color:var(--acct);margin:0 0 .2em;font-weight:700}
+.ayah2{font-family:Amiri,serif;font-size:clamp(22px,3vw,28px);color:var(--acct);margin:.2em 0}
+.bens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0}
+.bens div{background:var(--card);border-radius:16px;padding:16px;border-inline-start:4px solid var(--gold)}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.mono{max-width:110px}}
+
+/* refined layout */
+body{font-size:17px;line-height:1.8}
+h2{font-size:clamp(28px,3.6vw,38px);letter-spacing:0}
+.band{padding-block:clamp(40px,6vw,88px)}
+.hero{background-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M40 8l9.4 22.6L72 40l-22.6 9.4L40 72l-9.4-22.6L8 40l22.6-9.4z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.1;margin:.1em 0 .3em}
+.hero .ayah{font-size:clamp(22px,2.6vw,28px);color:var(--gold);margin:0}
+.ayahtr{color:#cfeef1;font-size:15px;margin:.2em 0 1em}
+.ayahtr:empty{display:none}
+.lead{font-size:18px;color:#e9f7f8;max-width:56ch}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.today{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:#ffffff1f;border-radius:999px;padding:4px 14px;margin:0}
+.today::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,#6fe3a6)}
+.info{background:#fff;color:#0b3a40;border-radius:20px;padding:24px 24px 18px;box-shadow:0 24px 60px #00000033}
+.info h2{font-size:22px;margin:0 0 10px;color:#0f6e78}
+.info dl{margin:0}
+.info dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid #d7ecee}
+.info dt{color:#4b6a6e;font-size:15px}
+.info dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.maplink{display:inline-block;margin-top:10px;color:#0f6e78;font-weight:700}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.about h2{margin:0}
+.about-body{border-inline-start:3px solid var(--gold);padding-inline-start:clamp(16px,3vw,32px)}
+.about-body p{font-size:18px}
+.ben-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ben-side{position:sticky;top:90px}
+blockquote{margin:16px 0 0;padding:20px 22px;background:var(--card);border-radius:16px}
+blockquote .ayah2{margin:0;line-height:1.7}
+cite{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-top:6px}
+.bens{list-style:none;margin:0;padding:0;display:block}
+.bens li{padding:16px 0;border-bottom:1px solid var(--line);background:none;border-radius:0;border-inline-start:0}
+.bens li:first-child{padding-top:0}
+.bens h3{font-size:20px;color:var(--acct);margin:0 0 2px}
+.bens p{margin:0}
+.svc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.svc-main{background:var(--teal);color:#fff;border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.svc-main h3{font-family:Amiri,serif;font-size:clamp(28px,3vw,36px);margin:0}
+.svc-main p{color:#e2f5f6;margin:0 0 8px}
+.svc-main .price{font-size:26px;font-weight:700;color:var(--gold);margin:auto 0 12px}
+.svc-side{display:grid;gap:0}
+.svc-side div{padding:14px 0;border-bottom:1px solid var(--line)}
+.svc-side div:first-child{padding-top:0}
+.svc-side h3{color:var(--acct);margin:0}
+.svc-side p{margin:0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:st;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ol.steps li{counter-increment:st;background:var(--card);border-radius:16px;padding:18px;border-top:0;position:relative}
+ol.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:8px}
+ol.steps h3{font-size:18px}
+ol.steps p{margin:0;font-size:16px}
+@media(max-width:900px){.hero-in,.about,.ben-in,.svc{grid-template-columns:minmax(0,1fr)}.ben-side{position:static}ol.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+.price:empty{display:none}
+.rrole{color:var(--mute);margin:-.2em 0 .8em;font-size:15px}
+.aq{margin:18px 0 0;padding:14px 18px;background:var(--soft);border-radius:14px}
+.aq p{font-family:Amiri,serif;font-size:clamp(22px,2.6vw,26px);color:var(--acct);margin:0}
+.aq figcaption{font-size:14px;color:var(--mute)}
+.wa-float{position:fixed;bottom:18px;inset-inline-end:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0004}
+.wa-float:hover,.wa-float:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+.acts .btn,.svc-main .btn{font-size:15px;min-height:44px;padding:8px 18px;line-height:1.4}
+.acts .btn svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#home" id="brandName">مركز الشفاء</a>
+  <nav aria-label="menu"><a href="#about" data-t="navAbout"></a><a href="#benefits" data-t="navBen"></a><a href="#services" data-t="navSvc"></a><a href="#how" data-t="navHow"></a><a href="#hours" data-t="navHours"></a><a href="#track" data-t="navTrack"></a><a class="cta" href="#book" data-t="navBook"></a></nav>
+  <div class="langs"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="langCur"></span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="langMenu" id="langMenu" role="menu" hidden><button type="button" role="menuitem" data-l="ar" lang="ar">العربية</button><button type="button" role="menuitem" data-l="fr" lang="fr">Français</button><button type="button" role="menuitem" data-l="en" lang="en">English</button></div></div>
+</div></header>
+
+<section class="hero" id="home"><div class="in hero-in">
+  <div class="hero-txt">
+    <p class="today" id="todayState"></p>
+    <h1 id="heroTitle"></h1>
+    <p class="ayah" lang="ar" dir="rtl">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
+    <p class="ayahtr" data-t="ayahTr"></p>
+    <p class="lead" data-t="heroP"></p>
+    <div class="acts"><a class="btn" href="#book" data-t="navBook"></a><a class="btn line" id="waTop" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span data-t="waBtn"></span></a></div>
+  </div>
+  <aside class="info" aria-labelledby="infoH">
+    <h2 id="infoH" data-t="infoH"></h2>
+    <dl>
+      <div><dt data-t="iHours"></dt><dd data-t="open2"></dd></div>
+      <div><dt data-t="iAddr"></dt><dd id="infoAddr" dir="rtl" lang="ar"></dd></div>
+      <div><dt data-t="iPhone"></dt><dd id="infoPhone" dir="ltr"></dd></div>
+      <div id="infoPriceRow"><dt data-t="iPrice"></dt><dd id="infoPrice"></dd></div>
+    </dl>
+    <a class="maplink" id="infoMap" hidden target="_blank" rel="noopener" data-t="map"></a>
+  </aside>
+</div></section>
+
+<section class="band" id="about"><div class="in about">
+  <h2 data-t="aboutH"></h2>
+    <div class="about-body">
+    <p class="rname" id="raqiName"></p>
+    <p class="rrole" data-t="rRole"></p>
+    <p data-t="aboutP1"></p>
+    <figure class="aq"><p lang="ar" dir="rtl">﴿وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ﴾</p><figcaption data-t="aboutQref"></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band soft" id="benefits"><div class="in ben-in">
+  <div class="ben-side">
+    <h2 data-t="benH"></h2>
+    <blockquote><p class="ayah2" lang="ar" dir="rtl">﴿وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ﴾</p><cite data-t="benRef"></cite><p class="msg" data-t="benAyah"></p></blockquote>
+  </div>
+  <div>
+    <ul class="bens">
+      <li><h3 data-t="b1k"></h3><p data-t="b1p"></p></li>
+      <li><h3 data-t="b2k"></h3><p data-t="b2p"></p></li>
+      <li><h3 data-t="b3k"></h3><p data-t="b3p"></p></li>
+      <li><h3 data-t="b4k"></h3><p data-t="b4p"></p></li>
+      <li><h3 data-t="b5k"></h3><p data-t="b5p"></p></li>
+    </ul>
+    <p class="msg" data-t="benNote"></p>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="in">
+  <h2 data-t="svcH"></h2>
+  <div class="svc">
+    <article class="svc-main"><h3 data-t="s1k"></h3><p data-t="s1p"></p><p class="price" id="pRuqya"></p><a class="btn" href="#book" data-t="navBook"></a></article>
+    <div class="svc-side">
+      <div><h3 data-t="s2k"></h3><p data-t="s2p"></p></div>
+      <div><h3 data-t="s3k"></h3><p data-t="s3p"></p></div>
+      <div><h3 data-t="s4k"></h3><p data-t="s4p"></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band soft" id="how"><div class="in">
+  <h2 data-t="howH"></h2>
+  <ol class="steps">
+    <li><h3 data-t="h1k"></h3><p data-t="h1p"></p></li>
+    <li><h3 data-t="h2k"></h3><p data-t="h2p"></p></li>
+    <li><h3 data-t="h3k"></h3><p data-t="h3p"></p></li>
+    <li><h3 data-t="h4k"></h3><p data-t="h4p"></p></li>
+    <li><h3 data-t="h5k"></h3><p data-t="h5p"></p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="hours"><div class="in">
+  <h2 data-t="hrsH"></h2>
+  <p data-t="hrsP"></p>
+  <div class="hours" id="week"></div>
+  <p class="msg" data-t="seasons"></p>
+  <p class="msg" id="place"></p>
+</div></section>
+
+<section class="band soft" id="book"><div class="in">
+  <h2 data-t="bookH"></h2>
+  <p data-t="bookP"></p>
+  <p class="notice" data-t="dress"></p>
+  
+  <form id="f" novalidate>
+    <label><span data-t="fName"></span><input id="fName" required autocomplete="name" maxlength="80"></label>
+    <label><span data-t="fPhone"></span><input id="fPhone" required inputmode="tel" autocomplete="tel" maxlength="25" placeholder="06 00 00 00 00"></label>
+    <label><span data-t="fCity"></span><input id="fCity" maxlength="60" autocomplete="address-level2"></label>
+    <div><div class="lbl" data-t="fWho"></div><div class="chips"><label><input type="radio" name="who" id="wM" value="رجل" checked><span data-t="wM"></span></label><label><input type="radio" name="who" id="wF" value="امرأة"><span data-t="wF"></span></label><label><input type="radio" name="who" id="wC" value="طفل مع وليه"><span data-t="wC"></span></label></div></div>
+    <label><span data-t="fDate"></span><input type="date" id="fDate" required></label>
+    <div class="full"><div class="lbl" data-t="fPer"></div><div class="periods pick">
+      <label><span><input type="radio" name="period" id="pM" value="morning" checked> <span data-t="pM"></span></span><small data-t="pMs"></small></label>
+      <label><span><input type="radio" name="period" id="pA" value="afternoon"> <span data-t="pA"></span></span><small data-t="pAs"></small></label>
+      <label><span><input type="radio" name="period" id="pE" value="evening"> <span data-t="pE"></span></span><small data-t="pEs"></small></label>
+    </div></div>
+    <label class="full"><span data-t="fNote"></span><textarea id="fNote" maxlength="500" data-tp="fNoteP"></textarea></label>
+    <div class="hp" aria-hidden="true"><label>-<input id="fWeb" tabindex="-1" autocomplete="off"></label></div>
+    <div class="full"><button type="submit" id="send" data-t="send"></button> <span class="msg" id="fm" role="status"></span></div>
+  </form>
+  <div id="ok" hidden class="done"></div>
+</div></section>
+
+<section class="band" id="track"><div class="in">
+  <h2 data-t="trH"></h2>
+  <p data-t="trP"></p>
+  <form class="track" id="t" novalidate>
+    <label><span data-t="trId"></span><input id="tId" placeholder="T12345" autocomplete="off" dir="ltr"></label>
+    <label><span data-t="fPhone"></span><input id="tPhone" inputmode="tel" autocomplete="tel"></label>
+    <button type="submit" id="tBtn" data-t="trBtn"></button>
+  </form>
+  <div id="tOut" class="msg" role="status" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="in">
+  <h2 data-t="faqH"></h2>
+  <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+</div></section>
+
+<a class="wa-float" id="waFloat" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span class="sr" data-t="waBtn"></span></a>
+
+<footer class="band"><div class="in">
+  <div><div style="font-family:'Aref Ruqaa',serif;font-size:32px;color:#ffffff" id="fBrand"></div><div id="fTag"></div></div>
+  <div id="contact"></div>
+</div></footer>
+
+<script>
+{
+const CFG = <?!= cfgJson ?>;
+const T = {
+ar:{rRole:"راقٍ شرعي · مركز الشفاء، بركان",aboutQref:"سورة الشعراء، الآية 80",seasons:"التوقيت الشتوي من 9:30 إلى 21:00، والتوقيت الصيفي من 9:30 إلى 23:00.",infoH:"معلومات الزيارة",iHours:"الأوقات",iAddr:"العنوان",iPhone:"الهاتف",iPrice:"ثمن الحصة",open2:"كل يوم ما عدا الجمعة، من 9:30 إلى {c}",todayOpen:"مفتوح اليوم من 9:30 إلى {c}",todayClosed:"مغلق اليوم، الجمعة",benRef:"سورة الإسراء، الآية 82",navAbout:"عن الراقي",navBen:"فوائد الرقية",aboutH:"تعرّف على الراقي",aboutP1:"يستقبلكم الراقي {r} في مركز الشفاء ببركان، بسكينة واحترام، ويرقي بالقرآن الكريم والأدعية الثابتة عن النبي ﷺ، على ما جاء في الكتاب والسنة، بعيدا عن الطلاسم والبدع.",aboutP2:"يستمع لكل زائر بهدوء واحترام، وبعد الرقية يعطيه برنامجا حسب حالته يداوم عليه في بيته.",benH:"فوائد الرقية الشرعية",benAyah:"",b1k:"عبادة ودعاء",b1p:"الرقية دعاء وذكر لله، تقرّبك منه وتقوّي صلتك به.",b2k:"اتباع السنة",b2p:"كان النبي ﷺ يرقي نفسه وأهله بالقرآن والمعوذات.",b3k:"طمأنينة القلب",b3p:"﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾، فالذكر يهدّئ النفس ويريح القلب.",b4k:"تحصين يومي",b4p:"الأذكار والآيات التي تداوم عليها تحصّنك في يومك وليلتك.",b5k:"أجر القرآن",b5p:"كل حرف تقرؤه أو تسمعه من القرآن فيه أجر وحسنات.",benNote:"والشفاء من الله وحده، والرقية سبب ودعاء.",navSvc:'خدماتنا',navHow:'كيف يتم الحجز',navHours:'أوقات العمل',navTrack:'تتبع طلبي',navBook:'احجز موعدا',waBtn:'راسلنا على واتساب',
+ayahTr:'',heroP:'نرقي بالقرآن الكريم والأدعية الثابتة عن النبي ﷺ، في جو هادئ يحترم خصوصيتك. احجز يومك والفترة التي تناسبك، خصوصا إن كنت قادما من مدينة بعيدة، وتعال إلى المركز.',
+svcH:'خدماتنا',s1k:'الرقية الشرعية',s1p:'قراءة سورة الفاتحة وآيات من القرآن الكريم والأدعية المأثورة، بعد الاستماع إليك. وبعد الجلسة يعطيك الراقي برنامجا حسب حالتك.',
+s2k:'الإرشاد الروحي',s2p:'نصيحة إيمانية في الطمأنينة والصبر والمحافظة على الصلاة والأذكار.',
+s3k:'ضوابطنا',s3p:'القرآن والسنة فقط، بلا طلاسم، ولا سؤال عن اسم الأم، ولا ادعاء معرفة الغيب. والشفاء من الله وحده.',
+s4k:'الاحترام والخصوصية',s4p:'كل زائر يُستقبل باحترام، ومعلوماتك تبقى سرية.',price:'ثمن الحصة: ',
+howH:'كيف يتم الحجز',h1k:'اختر اليوم والفترة',h1p:'الصباح، بعد الظهر أو الليل، حسب ما يناسبك.',h2k:'ننظر في طلبك',h2p:'نؤكد لك الموعد أو نقترح يوما آخر، وتجد الرد في «تتبع طلبي» أو عبر الهاتف.',
+h3k:'تعال إلى المركز',h3p:'في اليوم والفترة المؤكدين.',h4k:'خذ تذكرتك',h4p:'تأخذ رقما عند الوصول وتنتظر دورك، فلا داعي لوقت دقيق.',h5k:'برنامجك',h5p:'بعد الرقية يعطيك الراقي برنامجا حسب حالتك، تداوم عليه في بيتك.',
+hrsH:'أوقات العمل',hrsP:'كل أيام الأسبوع ما عدا الجمعة، من 9:30 صباحا إلى {c} ليلا. يتوقف العمل وقت الصلوات.',open:'9:30 إلى {c}',closed:'مغلق',addr:'العنوان: ',
+bookH:'احجز موعدا',bookP:'الحجز مجاني ولا يحتاج إلى حساب. املأ المعلومات وسنرد على طلبك في أقرب وقت.',demo:'هذه نسخة للعرض: الإرسال لا يحفظ شيئا هنا، ويعمل في الموقع بعد نشره على Google.',
+fName:'الاسم الكامل',fPhone:'رقم الهاتف أو واتساب',fCity:'المدينة التي تأتي منها',fWho:'الجلسة لـ',wM:'رجل',wF:'امرأة',wC:'طفل مع وليه',fDate:'اليوم',fPer:'الفترة',
+pM:'الصباح',pMs:'من 9:30 إلى الظهر',pA:'بعد الظهر',pAs:'من الظهر إلى المغرب',pE:'الليل',pEs:'من بعد المغرب إلى {c}',fNote:'ملاحظة (اختياري)',fNoteP:'أي شيء تريد أن نعرفه قبل قدومك',send:'أرسل طلب الموعد',
+eFields:'املأ الاسم ورقم الهاتف واليوم.',eFriday:'المركز مغلق يوم الجمعة. اختر يوما آخر.',eRange:'اختر يوما من اليوم إلى الشهرين القادمين.',ePeriod:'هذه الفترة انتهت اليوم. اختر فترة أخرى أو يوما آخر.',eSend:'لم يتم الإرسال. حاول مرة أخرى.',sending:'جار الإرسال…',demoOnly:'هذه نسخة للعرض فقط، الحجز يعمل في الموقع المنشور.',
+okH:'توصلنا بطلبك، جزاك الله خيرا',okCode:'رمز طلبك: ',okP:'احتفظ بهذا الرمز. ستجد الرد في «تتبع طلبي»، وقد نتصل بك على رقمك. لا تسافر قبل أن يُقبل الموعد.',again:'حجز آخر',
+trH:'تتبع طلبي',trP:'أدخل رمز الطلب الذي ظهر لك بعد الحجز، ورقم هاتفك، لترى هل قُبل موعدك.',trId:'رمز الطلب',trBtn:'تحقق',trNeed:'أدخل الرمز ورقم الهاتف.',trWait:'جار البحث…',trNone:'لم نجد طلبا بهذا الرمز وهذا الرقم.',trErr:'تعذر البحث الآن. حاول بعد قليل.',reply:'رد المركز: ',
+stPending:'في الانتظار',stAccepted:'مقبول',stRefused:'مرفوض',
+faqH:'أسئلة متكررة',q1:'هل أحتاج إلى ساعة محددة؟',a1:'لا. تختار الفترة فقط، وعند وصولك إلى المركز تأخذ تذكرة وتنتظر دورك.',q2:'هل تكون الرقية عن بعد؟',a2:'لا، الجلسة تكون حضورية في المركز فقط.',
+q3:'أنا قادم من مدينة بعيدة، ماذا أفعل؟',a3:'احجز قبل سفرك، وانتظر تأكيد الموعد قبل أن تسافر.',q4:'هل المركز مفتوح يوم الجمعة؟',a4:'لا، المركز مغلق يوم الجمعة.',q5:'هل هناك لباس معين للنساء؟',a5:'نعم، يُرجى من الأخوات الحضور إلى المركز باللباس الشرعي.',dress:'للأخوات: يُرجى الحضور إلى المركز باللباس الشرعي.',
+phone:'الهاتف: ',wa:'واتساب',ig:'إنستغرام',map:'الموقع على الخريطة',days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']},
+fr:{rRole:"Raqi · Centre Achifaa, Berkane",aboutQref:"Sourate Ash-Shu’ara, verset 80",seasons:"Horaires d’hiver : 9h30 – 21h00. Horaires d’été : 9h30 – 23h00.",infoH:"Infos pratiques",iHours:"Horaires",iAddr:"Adresse",iPhone:"Téléphone",iPrice:"Prix de la séance",open2:"Tous les jours sauf le vendredi, de 9h30 à {c}",todayOpen:"Ouvert aujourd’hui de 9h30 à {c}",todayClosed:"Fermé aujourd’hui (vendredi)",benRef:"Sourate Al-Isra, verset 82",navAbout:"Le raqi",navBen:"Bienfaits de la roqya",aboutH:"Faites connaissance avec le raqi",aboutP1:"Le raqi {r} vous accueille au Centre Achifaa à Berkane, avec sérénité et respect. Il pratique la roqya avec le Saint Coran et les invocations authentiques du Prophète ﷺ, selon le Coran et la Sunna, loin des talismans et des innovations.",aboutP2:"Il écoute chaque visiteur avec calme et respect, et après la roqya il lui donne un programme adapté à sa situation, à suivre chez lui.",benH:"Les bienfaits de la roqya",benAyah:"« Nous faisons descendre du Coran ce qui est une guérison et une miséricorde pour les croyants. » (Coran 17:82)",b1k:"Adoration et invocation",b1p:"La roqya est une invocation et un rappel d’Allah qui vous rapproche de Lui.",b2k:"Suivre la Sunna",b2p:"Le Prophète ﷺ faisait la roqya pour lui-même et sa famille avec le Coran et les sourates protectrices.",b3k:"Sérénité du cœur",b3p:"« C’est par l’évocation d’Allah que les cœurs se tranquillisent. » Le rappel apaise l’âme.",b4k:"Protection quotidienne",b4p:"Les invocations et versets que vous récitez régulièrement vous protègent jour et nuit.",b5k:"La récompense du Coran",b5p:"Chaque lettre du Coran que vous lisez ou écoutez apporte une récompense.",benNote:"La guérison vient d’Allah seul ; la roqya est un moyen et une invocation.",navSvc:'Nos services',navHow:'Comment réserver',navHours:'Horaires',navTrack:'Suivre ma demande',navBook:'Prendre rendez-vous',waBtn:'Nous écrire sur WhatsApp',
+ayahTr:'« C’est par l’évocation d’Allah que les cœurs se tranquillisent. » (Coran 13:28)',heroP:'Nous pratiquons la roqya avec le Saint Coran et les invocations authentiques du Prophète ﷺ, dans un cadre calme qui respecte votre vie privée. Choisissez votre jour et votre période, surtout si vous venez d’une autre ville, puis venez au centre.',
+svcH:'Nos services',s1k:'Roqya charia',s1p:'Lecture de la Fatiha, de versets du Coran et d’invocations authentiques, après vous avoir écouté. Après la séance, le raqi vous donne un programme adapté à votre situation.',
+s2k:'Accompagnement spirituel',s2p:'Des conseils de foi sur la sérénité, la patience et la régularité dans la prière et les invocations.',
+s3k:'Nos principes',s3p:'Uniquement le Coran et la Sunna : pas de talismans, pas de question sur le nom de la mère, pas de prétention à connaître l’invisible. La guérison vient d’Allah seul.',
+s4k:'Respect et discrétion',s4p:'Chaque visiteur est accueilli avec respect, et vos informations restent confidentielles.',price:'Prix de la séance : ',
+howH:'Comment réserver',h1k:'Choisissez le jour et la période',h1p:'Matin, après-midi ou soir, selon ce qui vous convient.',h2k:'Nous étudions votre demande',h2p:'Nous confirmons le rendez-vous ou proposons un autre jour. La réponse apparaît dans « Suivre ma demande » ou par téléphone.',
+h3k:'Venez au centre',h3p:'Le jour et à la période confirmés.',h4k:'Prenez votre ticket',h4p:'Vous prenez un numéro à l’arrivée et attendez votre tour, sans heure précise.',h5k:'Votre programme',h5p:'Après la roqya, le raqi vous donne un programme adapté à votre situation, à suivre chez vous.',
+hrsH:'Horaires',hrsP:'Tous les jours sauf le vendredi, de 9h30 à {c}. Le centre s’arrête aux heures de prière.',open:'9h30 – {c}',closed:'Fermé',addr:'Adresse : ',
+bookH:'Prendre rendez-vous',bookP:'La réservation est gratuite et sans compte. Remplissez le formulaire et nous répondrons rapidement.',demo:'Version de démonstration : l’envoi n’enregistre rien ici. Il fonctionne sur le site publié sur Google.',
+fName:'Nom complet',fPhone:'Téléphone ou WhatsApp',fCity:'Ville d’où vous venez',fWho:'La séance est pour',wM:'Un homme',wF:'Une femme',wC:'Un enfant avec son tuteur',fDate:'Jour',fPer:'Période',
+pM:'Matin',pMs:'De 9h30 jusqu’au Dohr',pA:'Après-midi',pAs:'Du Dohr au Maghrib',pE:'Soir',pEs:'Après le Maghrib jusqu’à {c}',fNote:'Remarque (facultatif)',fNoteP:'Ce que vous souhaitez nous dire avant de venir',send:'Envoyer la demande',
+eFields:'Indiquez le nom, le téléphone et le jour.',eFriday:'Le centre est fermé le vendredi. Choisissez un autre jour.',eRange:'Choisissez un jour entre aujourd’hui et les deux prochains mois.',ePeriod:'Cette période est terminée aujourd’hui. Choisissez une autre période ou un autre jour.',eSend:'La demande n’a pas été envoyée. Réessayez.',sending:'Envoi…',demoOnly:'Version de démonstration : la réservation fonctionne sur le site publié.',
+okH:'Nous avons bien reçu votre demande',okCode:'Code de votre demande : ',okP:'Gardez ce code. La réponse apparaîtra dans « Suivre ma demande », et nous pouvons vous appeler. Ne voyagez pas avant la confirmation.',again:'Nouvelle réservation',
+trH:'Suivre ma demande',trP:'Entrez le code reçu après la réservation et votre numéro de téléphone pour savoir si votre rendez-vous est accepté.',trId:'Code de la demande',trBtn:'Vérifier',trNeed:'Entrez le code et le téléphone.',trWait:'Recherche…',trNone:'Aucune demande trouvée avec ce code et ce numéro.',trErr:'Recherche impossible pour le moment. Réessayez plus tard.',reply:'Réponse du centre : ',
+stPending:'En attente',stAccepted:'Acceptée',stRefused:'Refusée',
+faqH:'Questions fréquentes',q1:'Faut-il une heure précise ?',a1:'Non. Vous choisissez seulement la période ; au centre, vous prenez un ticket et attendez votre tour.',q2:'La roqya se fait-elle à distance ?',a2:'Non, la séance se fait uniquement en présence, au centre.',
+q3:'Je viens d’une ville éloignée, que faire ?',a3:'Réservez avant de voyager et attendez la confirmation du rendez-vous.',q4:'Le centre est-il ouvert le vendredi ?',a4:'Non, le centre est fermé le vendredi.',q5:'Une tenue est-elle demandée aux femmes ?',a5:'Oui, les femmes sont priées de venir au centre en tenue islamique (tenue pudique).',dress:'Pour les femmes : merci de venir au centre en tenue islamique.',
+phone:'Téléphone : ',wa:'WhatsApp',ig:'Instagram',map:'Voir sur la carte',days:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi']},
+en:{rRole:"Raqi · Achifaa Center, Berkane",aboutQref:"Surah Ash-Shu’ara, verse 80",seasons:"Winter hours: 9:30 am to 9:00 pm. Summer hours: 9:30 am to 11:00 pm.",infoH:"Visit information",iHours:"Hours",iAddr:"Address",iPhone:"Phone",iPrice:"Price per session",open2:"Every day except Friday, 9:30 am to {c}",todayOpen:"Open today, 9:30 am to {c}",todayClosed:"Closed today (Friday)",benRef:"Surah Al-Isra, verse 82",navAbout:"The raqi",navBen:"Benefits of ruqyah",aboutH:"Meet the raqi",aboutP1:"Raqi {r} welcomes you at Achifaa Center in Berkane, with calm and respect. He performs ruqyah with the Holy Quran and the authentic supplications of the Prophet ﷺ, following the Quran and Sunnah, far from talismans and innovations.",aboutP2:"He listens to every visitor calmly and respectfully, and after the ruqyah he gives each one a program suited to their situation to follow at home.",benH:"Benefits of ruqyah",benAyah:"“We send down of the Quran that which is healing and mercy for the believers.” (Quran 17:82)",b1k:"Worship and supplication",b1p:"Ruqyah is supplication and remembrance of Allah that brings you closer to Him.",b2k:"Following the Sunnah",b2p:"The Prophet ﷺ performed ruqyah for himself and his family with the Quran and the protective surahs.",b3k:"Peace of heart",b3p:"“Truly, in the remembrance of Allah do hearts find rest.” Remembrance calms the soul.",b4k:"Daily protection",b4p:"The remembrances and verses you keep reciting protect you day and night.",b5k:"The reward of the Quran",b5p:"Every letter of the Quran you read or listen to carries reward.",benNote:"Healing comes from Allah alone; ruqyah is a means and a supplication.",navSvc:'Services',navHow:'How to book',navHours:'Opening hours',navTrack:'Track my request',navBook:'Book a visit',waBtn:'Message us on WhatsApp',
+ayahTr:'“Truly, in the remembrance of Allah do hearts find rest.” (Quran 13:28)',heroP:'We perform ruqyah with the Holy Quran and the authentic supplications of the Prophet ﷺ, in a calm setting that respects your privacy. Choose your day and time of day, especially if you are coming from another city, then come to the center.',
+svcH:'Our services',s1k:'Ruqyah',s1p:'Recitation of Al-Fatiha, verses of the Quran and authentic supplications, after listening to you. After the session, the raqi gives you a program suited to your situation.',
+s2k:'Spiritual guidance',s2p:'Faith-based advice on inner peace, patience, and keeping up prayer and remembrance.',
+s3k:'Our principles',s3p:'Only the Quran and Sunnah: no talismans, no asking for your mother’s name, no claims to know the unseen. Healing comes from Allah alone.',
+s4k:'Respect and privacy',s4p:'Every visitor is welcomed with respect, and your information stays confidential.',price:'Price per session: ',
+howH:'How to book',h1k:'Choose the day and time of day',h1p:'Morning, afternoon or evening, whichever suits you.',h2k:'We review your request',h2p:'We confirm the visit or suggest another day. You will find the answer in “Track my request” or by phone.',
+h3k:'Come to the center',h3p:'On the confirmed day and time of day.',h4k:'Take your ticket',h4p:'You take a number when you arrive and wait for your turn, so no exact time is needed.',h5k:'Your program',h5p:'After the ruqyah, the raqi gives you a program suited to your situation to follow at home.',
+hrsH:'Opening hours',hrsP:'Every day except Friday, from 9:30 am to {c}. The center pauses at prayer times.',open:'9:30 am – {c}',closed:'Closed',addr:'Address: ',
+bookH:'Book a visit',bookP:'Booking is free and needs no account. Fill in the form and we will reply soon.',demo:'Demo version: sending saves nothing here. It works on the site once it is published on Google.',
+fName:'Full name',fPhone:'Phone or WhatsApp',fCity:'City you are coming from',fWho:'The session is for',wM:'A man',wF:'A woman',wC:'A child with a guardian',fDate:'Day',fPer:'Time of day',
+pM:'Morning',pMs:'From 9:30 am until Dhuhr',pA:'Afternoon',pAs:'From Dhuhr until Maghrib',pE:'Evening',pEs:'After Maghrib until {c}',fNote:'Note (optional)',fNoteP:'Anything you would like us to know before you come',send:'Send booking request',
+eFields:'Please fill in your name, phone and day.',eFriday:'The center is closed on Friday. Please choose another day.',eRange:'Choose a day between today and the next two months.',ePeriod:'This time of day is over for today. Choose another time or day.',eSend:'The request was not sent. Please try again.',sending:'Sending…',demoOnly:'Demo version: booking works on the published site.',
+okH:'We have received your request',okCode:'Your request code: ',okP:'Keep this code. You will find the answer in “Track my request”, and we may call you. Do not travel before the visit is confirmed.',again:'New booking',
+trH:'Track my request',trP:'Enter the code you got after booking and your phone number to see whether your visit is accepted.',trId:'Request code',trBtn:'Check',trNeed:'Enter the code and phone number.',trWait:'Searching…',trNone:'No request found with this code and number.',trErr:'Search is not available right now. Please try again later.',reply:'Reply from the center: ',
+stPending:'Pending',stAccepted:'Accepted',stRefused:'Declined',
+faqH:'Questions',q1:'Do I need an exact time?',a1:'No. You only choose the time of day; at the center you take a ticket and wait for your turn.',q2:'Is ruqyah done remotely?',a2:'No, sessions are only in person at the center.',
+q3:'I am coming from a distant city. What should I do?',a3:'Book before you travel and wait for the confirmation.',q4:'Is the center open on Friday?',a4:'No, the center is closed on Friday.',q5:'Is there a dress code for women?',a5:'Yes, women are asked to come to the center in modest Islamic dress.',dress:'For women: please come to the center in modest Islamic dress.',
+phone:'Phone: ',wa:'WhatsApp',ig:'Instagram',map:'See on the map',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const dayOf = s => new Date(s + 'T12:00:00Z').getUTCDay();
+let L = 'ar';
+try { const s = localStorage.getItem('lang'); if (T[s]) L = s; } catch (e) {}
+const CLOSE = {winter:{ar:'21:00',fr:'21h00',en:'9:00 pm'},summer:{ar:'23:00',fr:'23h00',en:'11:00 pm'}};
+const t = k => { const v = T[L][k] ?? T.ar[k] ?? ''; return typeof v === 'string' ? v.replace('{c}', (CLOSE[CFG.season] || CLOSE.winter)[L]).replace('{r}', (L === 'ar' ? CFG.raqi : CFG.raqi_latin) || CFG.raqi || '') : v; };
+const fmt = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return s || ''; const [y, m, d] = s.split('-').map(Number); return t('days')[dayOf(s)] + ' ' + d + '/' + m + '/' + y; };
+const PKEY = {morning:'pM', afternoon:'pA', evening:'pE'};
+const PAR = {'الصباح':'pM','بعد الظهر':'pA','الليل (بعد المغرب)':'pE','الليل':'pE','الفترة الصباحية':'pM'};
+const SKEY = {'في الانتظار':['stPending','st-wait'],'مقبول':['stAccepted','st-ok'],'مرفوض':['stRefused','st-no']};
+const ERR = {ERR_FIELDS:'eFields',ERR_FRIDAY:'eFriday',ERR_RANGE:'eRange',ERR_PERIOD:'ePeriod'};
+const name = () => (L !== 'ar' && CFG['name_' + L]) || CFG.name;
+const tag = () => (L !== 'ar' && CFG['tagline_' + L]) || CFG.tagline;
+const wa = /^\d{9,15}$/.test(CFG.whatsapp || '') ? 'https://wa.me/' + CFG.whatsapp : '';
+const ig = /^[A-Za-z0-9._]{1,30}$/.test(CFG.instagram || '') ? 'https://www.instagram.com/' + CFG.instagram + '/' : '';
+const maps = /^https:\/\//.test(CFG.mapsLink || '') ? CFG.mapsLink : '';
+const where = [CFG.address, CFG.city].filter(Boolean).join('، ');
+let lastOk = null, lastTrack = null;
+
+function apply() {
+  document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
+  document.querySelectorAll('#langMenu button').forEach(b => b.setAttribute('aria-current', b.dataset.l === L));
+  $('langCur').textContent = {ar:'العربية', fr:'Français', en:'English'}[L];
+  $('ayahTrW') && ($('ayahTrW').hidden = !t('ayahTr'));
+  document.title = name() + ' · ' + tag();
+  $('raqiName').textContent = (L === 'ar' ? CFG.raqi : CFG.raqi_latin) || CFG.raqi || '';
+  const closedToday = dayOf(CFG.today) === CFG.closedDay;
+  $('todayState').textContent = t(closedToday ? 'todayClosed' : 'todayOpen');
+  $('todayState').style.setProperty('--dot', closedToday ? '#ff9b8a' : '#6fe3a6');
+  $('infoAddr').textContent = where || '—';
+  $('infoPhone').textContent = CFG.phone || '—';
+  $('infoPrice').textContent = CFG.ruqyaPrice ? (L === 'ar' ? CFG.ruqyaPrice : CFG.ruqyaPrice.replace('درهم', 'DH')) : '—';
+  $('infoPriceRow').hidden = !CFG.ruqyaPrice;
+  if (maps) { $('infoMap').href = maps; $('infoMap').hidden = false; }
+  $('brandName').textContent = name(); $('fBrand').textContent = name(); $('fTag').textContent = tag();
+  $('heroTitle').textContent = name() + ' · ' + tag();
+  $('pRuqya').textContent = CFG.ruqyaPrice ? t('price') + (L === 'ar' ? CFG.ruqyaPrice : CFG.ruqyaPrice.replace('درهم', 'DH')) : '';
+  $('week').innerHTML = [1,2,3,4,5,6,0].map(i => i === CFG.closedDay ? `<div class="off"><b>${esc(t('days')[i])}</b>${esc(t('closed'))}</div>` : `<div><b>${esc(t('days')[i])}</b>${esc(t('open'))}</div>`).join('');
+  $('place').textContent = where ? t('addr') + where : '';
+  $('contact').innerHTML = [
+    where && `<div dir="rtl" lang="ar">${esc(where)}</div>`,
+    CFG.phone && `<div>${esc(t('phone'))}<span dir="ltr">${esc(CFG.phone)}</span></div>`,
+    wa && `<div><a href="${esc(wa)}" target="_blank" rel="noopener">${esc(t('wa'))}</a></div>`,
+    ig && `<div><a href="${esc(ig)}" target="_blank" rel="noopener">${esc(t('ig'))}</a></div>`,
+    maps && `<div><a href="${esc(maps)}" target="_blank" rel="noopener">${esc(t('map'))}</a></div>`
+  ].filter(Boolean).join('');
+  if (lastOk) showOk(lastOk);
+  if (lastTrack) showTrack(lastTrack);
+}
+const menu = $('langMenu'), lb = $('langBtn');
+const openMenu = o => {
+  menu.hidden = !o; lb.setAttribute('aria-expanded', o);
+  if (!o) return;
+  menu.style.right = '0'; menu.style.left = 'auto';
+  const r = menu.getBoundingClientRect();
+  if (r.left < 8) { menu.style.right = 'auto'; menu.style.left = '0'; }
+  if (menu.getBoundingClientRect().right > innerWidth - 8) { menu.style.left = 'auto'; menu.style.right = '0'; }
+};
+lb.addEventListener('click', e => { e.stopPropagation(); openMenu(menu.hidden); });
+menu.addEventListener('click', e => {
+  const b = e.target.closest('button[data-l]'); if (!b) return;
+  L = b.dataset.l; try { localStorage.setItem('lang', L); } catch (err) {}
+  $('fm').textContent = ''; apply(); openMenu(false);
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.langs')) openMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { openMenu(false); lb.focus(); } });
+if (wa) { $('waTop').href = wa; $('waTop').hidden = false; $('waFloat').href = wa; $('waFloat').hidden = false; }
+
+const dIn = $('fDate');
+dIn.min = CFG.today; dIn.max = addDays(CFG.today, CFG.daysAhead);
+let first = CFG.today; while (dayOf(first) === CFG.closedDay) first = addDays(first, 1);
+dIn.value = first;
+const fm = $('fm');
+dIn.addEventListener('change', () => { fm.textContent = dIn.value && dayOf(dIn.value) === CFG.closedDay ? t('eFriday') : ''; });
+// روابط القائمة: داخل Google Apps Script الرابط #... لا يعمل، فننزل للقسم بأنفسنا
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1), el = id === 'home' ? document.body : document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+const run = () => (window.google && google.script && google.script.run) ? google.script.run : null;
+
+function showOk(o) {
+  $('ok').innerHTML = `<h3>${esc(t('okH'))}</h3><p>${esc(fmt(o.date))} · ${esc(t(PKEY[o.period]))}</p><p>${esc(t('okCode'))}<span class="code">${esc(o.id)}</span></p><p class="msg">${esc(t('okP'))}</p><button type="button" id="again">${esc(t('again'))}</button>`;
+  $('again').onclick = () => { lastOk = null; $('f').reset(); dIn.value = first; $('ok').hidden = true; $('f').hidden = false; };
+}
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = {
+    name: $('fName').value.trim(), phone: $('fPhone').value.trim(), city: $('fCity').value.trim(),
+    who: document.querySelector('input[name=who]:checked').value, service: 'الرقية الشرعية', date: dIn.value,
+    period: document.querySelector('input[name=period]:checked').value, note: $('fNote').value.trim(), website: $('fWeb').value
+  };
+  if (!data.name || data.phone.replace(/\D/g, '').length < 9 || !data.date) { fm.textContent = t('eFields'); return; }
+  if (dayOf(data.date) === CFG.closedDay) { fm.textContent = t('eFriday'); return; }
+  const r = run(); if (!r) { fm.textContent = t('demoOnly'); return; }
+  $('send').disabled = true; fm.textContent = t('sending');
+  r.withSuccessHandler(res => {
+    $('send').disabled = false; fm.textContent = '';
+    lastOk = {id: res.id, date: data.date, period: data.period};
+    $('f').hidden = true; $('ok').hidden = false; showOk(lastOk);
+    $('tId').value = res.id; $('tPhone').value = data.phone;
+  }).withFailureHandler(err => {
+    $('send').disabled = false;
+    const code = Object.keys(ERR).find(k => String(err && err.message).includes(k));
+    fm.textContent = code ? t(ERR[code]) : t('eSend');
+  }).submitBooking(data);
+});
+
+function showTrack(x) {
+  const out = $('tOut');
+  if (x === 'none') { out.textContent = t('trNone'); return; }
+  const s = SKEY[x.status] || SKEY['في الانتظار'];
+  out.innerHTML = `<div class="card"><b>${esc(x.id)}</b> · ${esc(fmt(x.date))} · ${esc(PAR[x.period] ? t(PAR[x.period]) : x.period)} <span class="pill ${s[1]}">${esc(t(s[0]))}</span>${x.reply ? `<p style="margin-top:8px"><b>${esc(t('reply'))}</b> <span dir="auto">${esc(x.reply)}</span></p>` : ''}</div>`;
+}
+$('t').addEventListener('submit', e => {
+  e.preventDefault();
+  const out = $('tOut'), id = $('tId').value.trim(), ph = $('tPhone').value.trim();
+  lastTrack = null;
+  if (!id || ph.replace(/\D/g, '').length < 6) { out.textContent = t('trNeed'); return; }
+  const r = run(); if (!r) { out.textContent = t('demoOnly'); return; }
+  $('tBtn').disabled = true; out.textContent = t('trWait');
+  r.withSuccessHandler(x => { $('tBtn').disabled = false; lastTrack = x || 'none'; showTrack(lastTrack); })
+   .withFailureHandler(() => { $('tBtn').disabled = false; out.textContent = t('trErr'); }).checkStatus(id, ph);
+});
+apply();
+}
+</script>
+</body>
+</html>
